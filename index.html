@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPRITE | Born to Refresh - 3D Cinematic Experience</title>
+  <meta name="description" content="Experience the sub-zero crispness of Sprite with an ultra-photorealistic 3D scroll-driven journey. High-velocity carbonation, pure citrus flavor, zero sugar.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="SPRITE | Born to Refresh - 3D Experience">
+  <meta property="og:description" content="A cinematic, scroll-driven 3D showcase of ice-cold Sprite refreshment.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+
+  <!-- External Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Custom Glow Ring Cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+
+  <!-- Loading Screen -->
+  <div class="loader-screen" id="loaderScreen">
+    <div class="loader-content">
+      <div class="sprite-brand-logo">
+        <span class="logo-accent">SPRITE</span>
+        <span class="logo-sub">SUB-ZERO LABS</span>
+      </div>
+      <div class="loader-ring-wrapper">
+        <svg class="loader-svg" viewBox="0 0 100 100">
+          <circle class="loader-bg" cx="50" cy="50" r="42"></circle>
+          <circle class="loader-bar" id="loaderBar" cx="50" cy="50" r="42"></circle>
+        </svg>
+        <div class="loader-percent" id="loaderPercent">0%</div>
+      </div>
+      <div class="loader-status" id="loaderStatus">CHILLING THE PRODUCT...</div>
+      <div class="loader-tips">Tip: Scroll slowly for maximum 60 FPS cinematic immersion</div>
+    </div>
+  </div>
+
+  <!-- Audio Control & Header Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <a href="#" class="brand-link">
+        <div class="sprite-spark-icon"></div>
+        <span class="brand-name">SPRITE</span>
+      </a>
+    </div>
+    
+    <div class="nav-center">
+      <nav class="nav-menu">
+        <a href="#hero" class="nav-item active">Overview</a>
+        <a href="#sub-zero" class="nav-item">Crispness</a>
+        <a href="#carbonation" class="nav-item">Carbonation</a>
+        <a href="#ingredients" class="nav-item">Ingredients</a>
+        <a href="#interaction" class="nav-item">Refreshment</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <button class="sound-toggle-btn" id="soundToggle" aria-label="Toggle Sound Effects">
+        <i data-lucide="volume-2" id="soundIcon"></i>
+        <span class="sound-label" id="soundLabel">SFX ON</span>
+        <div class="sound-wave" id="soundWave">
+          <span></span><span></span><span></span>
+        </div>
+      </button>
+
+      <button class="cta-pill-btn buy-btn" id="openModalBtn">
+        <span>GET ICE-COLD</span>
+        <i data-lucide="sparkles"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Canvas Viewport Wrapper (Fixed 3D Frame & WebGL Canvas) -->
+  <div class="canvas-viewport" id="canvasViewport">
+    <!-- WebGL Particle Canvas (Background mist & bubbles) -->
+    <canvas id="webglCanvas"></canvas>
+    <!-- Frame Sequence Canvas (3D Render Scrubbing) -->
+    <canvas id="frameCanvas"></canvas>
+    <!-- Vignette & Glow Overlay -->
+    <div class="viewport-glow"></div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  <div class="scroll-indicator-widget">
+    <div class="temp-badge">
+      <span class="dot live-pulse"></span>
+      <span id="liveTemp">-2°C CHILLED</span>
+    </div>
+    <div class="scroll-prompt">
+      <span>SCROLL TO UNLOCK</span>
+      <i data-lucide="chevron-down"></i>
+    </div>
+  </div>
+
+  <!-- MAIN SCROLL CONTAINER -->
+  <main class="scroll-container" id="scrollContainer">
+
+    <!-- HERO SECTION (0% - 15%) -->
+    <section class="scroll-section section-hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-pill-badge">
+          <i data-lucide="snowflake"></i>
+          <span>ULTRA-COLD EDITION 2026</span>
+        </div>
+        <h1 class="hero-title">
+          BORN TO <span class="text-gradient">REFRESH.</span>
+        </h1>
+        <p class="hero-subtitle">
+          HEAT HAPPENS. STAY COOL. Step into a sub-zero digital commercial showcasing the ultimate 3D cold disruption.
+        </p>
+        <div class="hero-actions">
+          <button class="cta-hero-btn" id="heroCtaBtn">
+            <span>OPEN REFRESHMENT</span>
+            <div class="btn-glow"></div>
+          </button>
+          <div class="hero-stat-mini">
+            <span class="stat-num">100%</span>
+            <span class="stat-lbl">NATURAL CITRUS BITE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 1: SUB-ZERO CRISPNESS (15% - 35%) -->
+    <section class="scroll-section section-crispness" id="sub-zero">
+      <div class="scene-glass-card left-card">
+        <div class="card-tag"><i data-lucide="thermometer-snowflake"></i> TEMPERATURE</div>
+        <h2>SUB-ZERO CRISPNESS</h2>
+        <p>Engineered to hit peak flavor at exactly -2°C. Thermal-reactive condensation seals in maximum lemon-lime intensity from the first drop.</p>
+        
+        <div class="temp-gauge-interactive">
+          <div class="gauge-header">
+            <span>CAN TEMPERATURE</span>
+            <strong id="gaugeValue">-2.0°C</strong>
+          </div>
+          <div class="gauge-bar-track">
+            <div class="gauge-bar-fill" id="gaugeFill" style="width: 85%;"></div>
+          </div>
+          <div class="gauge-status"><i data-lucide="check-circle-2"></i> OPTIMAL CRISP STATE</div>
+        </div>
+      </div>
+
+      <div class="scene-glass-card right-card floating-card">
+        <div class="card-stat-big">
+          <span class="number">0.00</span>
+          <span class="unit">SUGAR</span>
+        </div>
+        <p class="card-desc">Zero calories. Zero compromise. Pure explosive refreshment with 100% intense bite.</p>
+      </div>
+    </section>
+
+    <!-- SCENE 2: CARBONATION ENGINE (35% - 55%) -->
+    <section class="scroll-section section-carbonation" id="carbonation">
+      <div class="scene-glass-card center-card">
+        <div class="card-tag"><i data-lucide="zap"></i> CARBONATION DYNAMICS</div>
+        <h2>HIGH-VELOCITY FIZZ</h2>
+        <p>4.0 Volumes of sparkling carbonation create an intense citrus micro-bubble kinetic surge upon uncapping.</p>
+        
+        <div class="fizz-meter-widget">
+          <div class="fizz-bars">
+            <span class="bar active"></span>
+            <span class="bar active"></span>
+            <span class="bar active"></span>
+            <span class="bar active"></span>
+            <span class="bar active"></span>
+            <span class="bar active"></span>
+            <span class="bar active"></span>
+            <span class="bar"></span>
+          </div>
+          <div class="fizz-info">
+            <span>PRESSURE: <strong>4.2 BAR</strong></span>
+            <button class="trigger-fizz-btn" id="fizzTriggerBtn">
+              <i data-lucide="sparkles"></i>
+              <span>TRIGGER FIZZ POP</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: FROZEN EXPLOSION (55% - 70%) -->
+    <section class="scroll-section section-splash" id="splash">
+      <div class="splash-hero-banner">
+        <span class="splash-kicker">HIGH-SPEED OPTICS</span>
+        <h2 class="splash-heading">FROZEN IN TIME</h2>
+        <p>Ultra-fast 1,000 FPS shutter photography aesthetics capturing the burst of crystal ice, water splash, and orbiting citrus slices.</p>
+      </div>
+    </section>
+
+    <!-- SCENE 4: INGREDIENTS SHOWCASE (70% - 85%) -->
+    <section class="scroll-section section-ingredients" id="ingredients">
+      <div class="ingredients-header">
+        <span class="section-badge">FORMULA</span>
+        <h2>THE ANATOMY OF REFRESHMENT</h2>
+        <p>Four pure elements combined into one legendary taste profile.</p>
+      </div>
+
+      <div class="ingredients-grid">
+        <div class="ingredient-card">
+          <div class="ing-icon-box"><i data-lucide="citrus"></i></div>
+          <h3>Fresh Lime Slices</h3>
+          <p>Hand-picked sun-ripened lime extracts delivering the signature crisp green zesty tang.</p>
+          <span class="ing-pill">Zesty Tang</span>
+        </div>
+
+        <div class="ingredient-card">
+          <div class="ing-icon-box"><i data-lucide="droplets"></i></div>
+          <h3>Sparkling Water</h3>
+          <p>Filtered sub-mountain spring water carbonated to hyper-dense effervescence.</p>
+          <span class="ing-pill">Pure Spring</span>
+        </div>
+
+        <div class="ingredient-card">
+          <div class="ing-icon-box"><i data-lucide="sun"></i></div>
+          <h3>Natural Lemon Oils</h3>
+          <p>Cold-pressed lemon peel oils providing bright aromatic top-notes that awaken your senses.</p>
+          <span class="ing-pill">Aromatic Lift</span>
+        </div>
+
+        <div class="ingredient-card">
+          <div class="ing-icon-box"><i data-lucide="wind"></i></div>
+          <h3>Sub-Zero Chill</h3>
+          <p>Thermal stability formula keeping the can intensely cold long after opening.</p>
+          <span class="ing-pill">-2°C Retention</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5 & 6: HUMAN INTERACTION CLIMAX SEQUENCE (85% - 100%) -->
+    <section class="scroll-section section-interaction" id="interaction">
+      <div class="interaction-card">
+        <div class="interaction-tag">
+          <span class="live-dot"></span>
+          <span>HUMAN INTERACTION SEQUENCE</span>
+        </div>
+        
+        <h2 class="interaction-title">UNLEASH THE SPARK</h2>
+        <p class="interaction-desc">
+          Feel the physical grip on the ice-cold aluminum, the satisfying crack of the tab, the cold mist escaping, and the instant rush of sub-zero energy.
+        </p>
+
+        <div class="interaction-steps">
+          <div class="step-item active">
+            <span class="step-num">01</span>
+            <span class="step-name">ICE GRIP</span>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <span class="step-name">TAB BURST</span>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <span class="step-name">MIST RELEASE</span>
+          </div>
+          <div class="step-item">
+            <span class="step-num">04</span>
+            <span class="step-name">PURE REFRESHMENT</span>
+          </div>
+        </div>
+
+        <div class="final-cta-box">
+          <h3 class="final-tagline">OPEN REFRESHMENT.</h3>
+          <button class="open-refreshment-btn" id="finalCtaBtn">
+            <i data-lucide="sparkles"></i>
+            <span>EXPERIENCE NOW</span>
+            <div class="btn-pulse-ring"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div class="sprite-spark-icon"></div>
+          <span class="brand-name">SPRITE</span>
+          <p>© 2026 The Coca-Cola Company. All Rights Reserved. Sprite is a registered trademark.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#hero">Back to Top</a>
+          <a href="#" id="modalTriggerFooter">Store Locator</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Refreshment</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- STORE LOCATOR & ORDER MODAL -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-glass-container">
+      <button class="modal-close-btn" id="closeModalBtn">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal-header">
+        <div class="sprite-spark-icon"></div>
+        <h2>GET ICE-COLD SPRITE</h2>
+        <p>Find nearby stores or get instant delivery to your doorstep.</p>
+      </div>
+
+      <div class="modal-body">
+        <div class="store-finder-box">
+          <label for="zipInput">ENTER YOUR CITY OR ZIP CODE</label>
+          <div class="input-row">
+            <i data-lucide="map-pin" class="input-icon"></i>
+            <input type="text" id="zipInput" placeholder="e.g. 10001 or New York" value="Current Location">
+            <button class="search-store-btn" id="searchStoreBtn">FIND NOW</button>
+          </div>
+        </div>
+
+        <div class="store-results-list">
+          <div class="store-item">
+            <div class="store-info">
+              <h4>Sub-Zero Express Depot</h4>
+              <p>0.4 miles away • Open 24/7 • In Stock</p>
+            </div>
+            <span class="temp-tag">-2°C CHILLED</span>
+          </div>
+
+          <div class="store-item">
+            <div class="store-info">
+              <h4>Urban Refresh Mart</h4>
+              <p>0.9 miles away • In Stock</p>
+            </div>
+            <span class="temp-tag">-2°C CHILLED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="modal-order-now-btn" id="modalOrderBtn">
+          <i data-lucide="shopping-bag"></i>
+          <span>ORDER INSTANT DELIVERY</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN JS Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- Main Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
